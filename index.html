@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Ciências (3º Bimestre) - E.E. Wanda Mascagni de Sá</title>
+    <style>
+        :root {
+            --primary-color: #1a5c1a;   /* Verde escuro */
+            --secondary-color: #2e7d2e; /* Verde médio */
+            --accent-color: #ff8c00;    /* Laranja */
+            --light-color: #e8f5e8;     /* Verde muito claro */
+            --dark-color: #0d2e0d;      /* Verde muito escuro */
+            --correct-color: #4caf50;
+            --incorrect-color: #f44336;
+            --option-gradient: linear-gradient(135deg, #1a5c1a, #4caf50);
+            --question-bg: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .school-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .school-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .date-time {
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .student-info {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 180px;
+        }
+        
+        label {
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        select, input {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .student-info input {
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .time-card {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-top: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .time-icon {
+            font-size: 2.2rem;
+            margin-right: 12px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+        }
+        
+        .instructions {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Estilo das questões com fundo cinza claro e efeito 3D */
+        .question-container {
+            background-color: var(--question-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border-bottom: 4px solid #d4d4d4;
+        }
+        
+        /* Efeito 3D na borda inferior */
+        .question-container::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 5%;
+            width: 90%;
+            height: 10px;
+            background: linear-gradient(to bottom, #c1c1c1, #e0e0e0);
+            border-radius: 0 0 8px 8px;
+            z-index: -1;
+            filter: blur(2px);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timer {
+            background-color: var(--light-color);
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+        }
+        
+        .timer-icon {
+            margin-right: 8px;
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .options {
+            display: grid;
+            grid-gap: 15px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--option-gradient);
+            color: white;
+            font-weight: bold;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .option.selected {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Estilização dos checkboxes circulares */
+        .option-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border: 2px solid white;
+            border-radius: 50%;
+            margin-right: 15px;
+            position: relative;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .option-checkbox:checked {
+            background-color: var(--accent-color);
+            border-color: white;
+        }
+        
+        .option-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .option-label {
+            flex: 1;
+        }
+        
+        .submit-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 35px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            border-top: 5px solid var(--accent-color);
+        }
+        
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feedback {
+            margin-top: 25px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .loading-spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.2s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .student-info {
+                flex-direction: column;
+            }
+            
+            .school-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .question-container::after {
+                left: 3%;
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-info">
+                <div class="school-name">E.E. WANDA MASCAGNI DE SÁ</div>
+                <div class="date-time" id="currentDateTime"></div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-group">
+                    <label for="studentName">NOME:</label>
+                    <select id="studentName" onchange="updateStudentInfo()">
+                        <option value="">Selecione seu nome</option>
+                        <optgroup label="9ºANO A">
+                            <option value="1">ÁGATHA NIKOLLE DA SILVA RAMOS</option>
+                            <option value="2">AMANDA BEATRIZ LEAL MOURAD</option>
+                            <option value="4">ANNA NICOLY BENVINDO DOS SANTOS</option>
+                            <option value="5">ARTHUR DOS SANTOS</option>
+                            <option value="6">BEATRIZ UCHOA DOS SANTOS</option>
+                            <option value="7">BRUNO EDUARDO NOGUEIRA DE OLIVEIRA</option>
+                            <option value="8">CARLOS EDUARDO BELMIRO DOS SANTOS</option>
+                            <option value="9">CHRISTIAN DAVI DE OLIVEIRA</option>
+                            <option value="12">FILIPE RODRIGUES SANTOS</option>
+                            <option value="13">GABRIEL ALMEIDA MOSCARDINI</option>
+                            <option value="14">GIOVANA MOTA VAZ DE JESUS</option>
+                            <option value="15">GUILHERME DA SILVA GUIMARÃES</option>
+                            <option value="16">HELOÍSA LEAL DOS REIS</option>
+                            <option value="17">IAGO ANJOS DE JESUS</option>
+                            <option value="18">IGNACIO LINS SANTOS</option>
+                            <option value="19">ISADORA DE SOUZA SILVA</option>
+                            <option value="20">JOAO VICTOR BATISTA DUARTE</option>
+                            <option value="21">JULIANA SANTOS LIMA</option>
+                            <option value="25">MANUELA VITÓRIA LIMA DOS SANTOS</option>
+                            <option value="26">MIGUEL ALVES OLIVEIRA</option>
+                            <option value="28">ORIANA JOSE TUAREZ RENGEL</option>
+                            <option value="31">RAFAELLA VITÓRIA EXPEDITA DE ANDRADE MARQUES</option>
+                            <option value="33">RAYLAN DE JESUS BARBOSA</option>
+                            <option value="34">REBECA DOS SANTOS SOUSA</option>
+                            <option value="35">RICHARD JOSÉ DOS SANTOS</option>
+                            <option value="36">SARA CRISTINA PASSOS MARTINS</option>
+                            <option value="37">VANESSA CARDOSO DOS SANTOS</option>
+                            <option value="41">JULIA DIAS AZEVEDO</option>
+                            <option value="42">SAMARA HELEN DA SILVA</option>
+                            <option value="44">LUIS MATHEUS DA SILVA RAMOS</option>
+                            <option value="46">FABIO HENRIQUE DA SILVA</option>
+                        </optgroup>
+                        <optgroup label="9ºANO B">
+                            <option value="1">ALEJANDRO VIEIRA LIMA</option>
+                            <option value="2">ALEX GUSTAVO DA SILVA VIEIRA</option>
+                            <option value="3">ALLAN BEZERRA DE LIMA</option>
+                            <option value="8">ARTHUR MARYANO MENDES</option>
+                            <option value="9">CARLOS EDUARDO OLIVEIRA SABATERRA</option>
+                            <option value="13">EDUARDA DE SOUSA OLIVEIRA</option>
+                            <option value="16">GIOVANNA MARTINEZ FERREIRA</option>
+                            <option value="17">GRAZIELLE VITÓRIA SILVA FIGUEIREDO</option>
+                            <option value="21">KARINA DE JESUS SANTANA</option>
+                            <option value="24">LEONARDO JUNIOR ALBUQUERQUE DA SILVA</option>
+                            <option value="27">MARCOS DE OLIVEIRA CARVALHO</option>
+                            <option value="28">MARIA EDUARDA SILVA SOUZA</option>
+                            <option value="29">MOISES DOS SANTOS BOMFIM</option>
+                            <option value="30">NAHYMÊ VITORIA TAVARES DOS SANTOS</option>
+                            <option value="31">NICOLAS LUAN MENDES</option>
+                            <option value="32">PEDRO HENRIQUE ARRABAL MANZARO</option>
+                            <option value="33">PIETRO RAMON DE PAIVA MAGALHÃES LEITÃO</option>
+                            <option value="35">TATIANA DA SILVA RODRIGUES</option>
+                            <option value="36">VITOR HUGO DOMINGOS SANTOS</option>
+                            <option value="37">WAGNER SILVA MEIRA</option>
+                            <option value="38">YASMIM ANDRADE DOS SANTOS</option>
+                            <option value="39">JULIA BARBOSA DA SILVA</option>
+                            <option value="40">NICOLLY LIRA DA SILVA OLIVEIRA</option>
+                            <option value="41">MIGUEL ANGEL NINA QUISPE</option>
+                            <option value="42">FILIPE ANDRADE DE LIMA</option>
+                            <option value="43">PEDRO HENRIQUE QUEIROZ DE JESUS</option>
+                            <option value="44">ANDREY FELIPE ALVES DOS SANTOS</option>
+                        </optgroup>
+                        <optgroup label="9ºANO C">
+                            <option value="2">ALEXANDRE SERAFIM JUNIOR</option>
+                            <option value="3">ANA LUIZA DO NASCIMENTO</option>
+                            <option value="5">ARTHUR EMANUEL ALMEIDA REIS</option>
+                            <option value="7">CARLOS AUGUSTO DIAS DE MENDONÇA</option>
+                            <option value="9">DAPHINE SINDIFER RODRIGUES SILVA</option>
+                            <option value="12">ELOISA DE OLIVEIRA CARVALHO</option>
+                            <option value="13">ENZO BAPTISTA MAIA</option>
+                            <option value="14">EVELLYN ANGELINA CAVALCANTE DE OLIVEIRA</option>
+                            <option value="16">GABRIEL VICTOR OLIVEIRA SANTOS</option>
+                            <option value="17">GIOVANNA SOUSA DA SILVA</option>
+                            <option value="18">GUSTAVO FURLAN GUEDES DA SILVA</option>
+                            <option value="23">KAUÃ BRYAN MAZARIO BARBEIRO</option>
+                            <option value="25">KAUAN ALAMBERT GOMES DE SOUSA</option>
+                            <option value="26">KEMILLY CARVALHO DA FONSECA BRITO</option>
+                            <option value="27">KLAIVYN WALLAS ARAUJO ESPIRITO SANTO</option>
+                            <option value="28">LORHANNY CAVALCANTE SANTOS</option>
+                            <option value="29">MANUELLA LELIS DA SILVA SIMAO</option>
+                            <option value="33">MONALISA DOS SANTOS BALDUINO</option>
+                            <option value="34">NATHAN SANTANA MONTEMOR</option>
+                            <option value="35">NICOLAS PYETRO CASTRO DE ALMEIDA SOUZA</option>
+                            <option value="36">NICOLLAS JHAMAL DA SILVA ALVES</option>
+                            <option value="37">SARAH SILVA ROGER</option>
+                            <option value="38">SERGIO RICARDO SILVA DE SOUZA</option>
+                            <option value="40">VINICIUS COSTA SILVA</option>
+                            <option value="41">VITÓRIA SILVA VIEIRA</option>
+                            <option value="42">FELIPE RITIELLI NEVES DA SILVA</option>
+                            <option value="43">JAQUELYNE PEREIRA GONCALVES</option>
+                            <option value="44">KRYSTOFER LEITE DA SILVA</option>
+                            <option value="45">GUSTAVO LOPES DE MENEZES DA SILVA</option>
+                            <option value="46">ANNA JULYA SILVA MELO</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="info-group">
+                    <label for="studentNumber">Nº:</label>
+                    <input type="text" id="studentNumber" readonly>
+                </div>
+                
+                <div class="info-group">
+                    <label for="studentClass">SÉRIE:</label>
+                    <input type="text" id="studentClass" readonly>
+                </div>
+            </div>
+            
+            <div class="time-card" id="timeCard">
+                <div class="time-icon" id="timeIcon">☀️</div>
+                <div class="time-text">
+                    <div id="periodText">Bom dia!</div>
+                    <div id="periodDescription">Você está realizando esta atividade pela manhã.</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <h3>Instruções:</h3>
+            <p>Esta atividade contém 10 questões de múltipla escolha sobre Ciências, baseadas no conteúdo do 3º bimestre.</p>
+            <p>Leia atentamente cada enunciado e selecione a alternativa correta. Cada questão possui um cronômetro que será ativado quando você começar a respondê-la.</p>
+            <p>Você só poderá realizar esta atividade uma vez. Após enviar suas respostas, sua nota será registrada automaticamente.</p>
+        </div>
+        
+        <div id="questions-container">
+            <!-- As questões serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <div class="submit-container">
+            <button class="submit-btn" onclick="submitAnswers()">Enviar Respostas</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Registrando nota na planilha...</p>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>Resultado da Atividade</h2>
+            <div class="score" id="score">0/10</div>
+            <p id="feedbackMessage">Parabéns por completar a atividade!</p>
+            <div class="feedback" id="detailedFeedback"></div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos alunos
+        const students = {
+            "9ºANO A": {
+                "1": "ÁGATHA NIKOLLE DA SILVA RAMOS",
+                "2": "AMANDA BEATRIZ LEAL MOURAD",
+                "4": "ANNA NICOLY BENVINDO DOS SANTOS",
+                "5": "ARTHUR DOS SANTOS",
+                "6": "BEATRIZ UCHOA DOS SANTOS",
+                "7": "BRUNO EDUARDO NOGUEIRA DE OLIVEIRA",
+                "8": "CARLOS EDUARDO BELMIRO DOS SANTOS",
+                "9": "CHRISTIAN DAVI DE OLIVEIRA",
+                "12": "FILIPE RODRIGUES SANTOS",
+                "13": "GABRIEL ALMEIDA MOSCARDINI",
+                "14": "GIOVANA MOTA VAZ DE JESUS",
+                "15": "GUILHERME DA SILVA GUIMARÃES",
+                "16": "HELOÍSA LEAL DOS REIS",
+                "17": "IAGO ANJOS DE JESUS",
+                "18": "IGNACIO LINS SANTOS",
+                "19": "ISADORA DE SOUZA SILVA",
+                "20": "JOAO VICTOR BATISTA DUARTE",
+                "21": "JULIANA SANTOS LIMA",
+                "25": "MANUELA VITÓRIA LIMA DOS SANTOS",
+                "26": "MIGUEL ALVES OLIVEIRA",
+                "28": "ORIANA JOSE TUAREZ RENGEL",
+                "31": "RAFAELLA VITÓRIA EXPEDITA DE ANDRADE MARQUES",
+                "33": "RAYLAN DE JESUS BARBOSA",
+                "34": "REBECA DOS SANTOS SOUSA",
+                "35": "RICHARD JOSÉ DOS SANTOS",
+                "36": "SARA CRISTINA PASSOS MARTINS",
+                "37": "VANESSA CARDOSO DOS SANTOS",
+                "41": "JULIA DIAS AZEVEDO",
+                "42": "SAMARA HELEN DA SILVA",
+                "44": "LUIS MATHEUS DA SILVA RAMOS",
+                "46": "FABIO HENRIQUE DA SILVA"
+            },
+            "9ºANO B": {
+                "1": "ALEJANDRO VIEIRA LIMA",
+                "2": "ALEX GUSTAVO DA SILVA VIEIRA",
+                "3": "ALLAN BEZERRA DE LIMA",
+                "8": "ARTHUR MARYANO MENDES",
+                "9": "CARLOS EDUARDO OLIVEIRA SABATERRA",
+                "13": "EDUARDA DE SOUSA OLIVEIRA",
+                "16": "GIOVANNA MARTINEZ FERREIRA",
+                "17": "GRAZIELLE VITÓRIA SILVA FIGUEIREDO",
+                "21": "KARINA DE JESUS SANTANA",
+                "24": "LEONARDO JUNIOR ALBUQUERQUE DA SILVA",
+                "27": "MARCOS DE OLIVEIRA CARVALHO",
+                "28": "MARIA EDUARDA SILVA SOUZA",
+                "29": "MOISES DOS SANTOS BOMFIM",
+                "30": "NAHYMÊ VITORIA TAVARES DOS SANTOS",
+                "31": "NICOLAS LUAN MENDES",
+                "32": "PEDRO HENRIQUE ARRABAL MANZARO",
+                "33": "PIETRO RAMON DE PAIVA MAGALHÃES LEITÃO",
+                "35": "TATIANA DA SILVA RODRIGUES",
+                "36": "VITOR HUGO DOMINGOS SANTOS",
+                "37": "WAGNER SILVA MEIRA",
+                "38": "YASMIM ANDRADE DOS SANTOS",
+                "39": "JULIA BARBOSA DA SILVA",
+                "40": "NICOLLY LIRA DA SILVA OLIVEIRA",
+                "41": "MIGUEL ANGEL NINA QUISPE",
+                "42": "FILIPE ANDRADE DE LIMA",
+                "43": "PEDRO HENRIQUE QUEIROZ DE JESUS",
+                "44": "ANDREY FELIPE ALVES DOS SANTOS"
+            },
+            "9ºANO C": {
+                "2": "ALEXANDRE SERAFIM JUNIOR",
+                "3": "ANA LUIZA DO NASCIMENTO",
+                "5": "ARTHUR EMANUEL ALMEIDA REIS",
+                "7": "CARLOS AUGUSTO DIAS DE MENDONÇA",
+                "9": "DAPHINE SINDIFER RODRIGUES SILVA",
+                "12": "ELOISA DE OLIVEIRA CARVALHO",
+                "13": "ENZO BAPTISTA MAIA",
+                "14": "EVELLYN ANGELINA CAVALCANTE DE OLIVEIRA",
+                "16": "GABRIEL VICTOR OLIVEIRA SANTOS",
+                "17": "GIOVANNA SOUSA DA SILVA",
+                "18": "GUSTAVO FURLAN GUEDES DA SILVA",
+                "23": "KAUÃ BRYAN MAZARIO BARBEIRO",
+                "25": "KAUAN ALAMBERT GOMES DE SOUSA",
+                "26": "KEMILLY CARVALHO DA FONSECA BRITO",
+                "27": "KLAIVYN WALLAS ARAUJO ESPIRITO SANTO",
+                "28": "LORHANNY CAVALCANTE SANTOS",
+                "29": "MANUELLA LELIS DA SILVA SIMAO",
+                "33": "MONALISA DOS SANTOS BALDUINO",
+                "34": "NATHAN SANTANA MONTEMOR",
+                "35": "NICOLAS PYETRO CASTRO DE ALMEIDA SOUZA",
+                "36": "NICOLLAS JHAMAL DA SILVA ALVES",
+                "37": "SARAH SILVA ROGER",
+                "38": "SERGIO RICARDO SILVA DE SOUZA",
+                "40": "VINICIUS COSTA SILVA",
+                "41": "VITÓRIA SILVA VIEIRA",
+                "42": "FELIPE RITIELLI NEVES DA SILVA",
+                "43": "JAQUELYNE PEREIRA GONCALVES",
+                "44": "KRYSTOFER LEITE DA SILVA",
+                "45": "GUSTAVO LOPES DE MENEZES DA SILVA",
+                "46": "ANNA JULYA SILVA MELO"
+            }
+        };
+
+        // Banco de questões (10 questões de Ciências)
+        const questionsBank = [
+            {
+                theme: "Evolução e Adaptação",
+                question: "Em uma expedição às Ilhas Galápagos, pesquisadores observaram que tentilhões de diferentes ilhas apresentavam bicos com formatos distintos, adaptados aos tipos de alimentos disponíveis em cada ambiente. Essas variações morfológicas surgiram devido ao isolamento geográfico e à seleção natural. Esse processo é um exemplo clássico de:",
+                options: [
+                    "Evolução convergente, onde espécies distintas desenvolveram estruturas análogas.",
+                    "Especiação alopátrica, onde o isolamento geográfico permitiu a divergência adaptativa.",
+                    "Fluxo gênico contínuo, que manteve a similaridade genética entre as populações.",
+                    "Adaptação fisiológica, sem alterações no patrimônio genético das aves."
+                ],
+                correctIndex: 1,
+                explanation: "A especiação alopátrica ocorre quando populações são isoladas geograficamente, permitindo que evoluam independentemente e desenvolvam adaptações específicas aos seus ambientes, como observado nos tentilhões de Galápagos."
+            },
+            {
+                theme: "Isolamento Reprodutivo",
+                question: "Um grupo de cientistas estudou duas populações de sapos separadas por uma cadeia de montanhas. Após milhares de anos, mesmo quando postas em contato, elas não conseguiam produzir descendentes férteis. Esse fenômeno é explicado pelo:",
+                options: [
+                    "Efeito fundador, que reduz a variabilidade genética da população.",
+                    "Cruzamento seletivo, que favorece híbridos férteis.",
+                    "Isolamento reprodutivo, que impede o fluxo gênico e consolida novas espécies.",
+                    "Mutação direcionada, que altera o comportamento de acasalamento."
+                ],
+                correctIndex: 2,
+                explanation: "O isolamento reprodutivo é uma barreira que impede o intercâmbio genético entre populações, consolidando-as como espécies distintas mesmo quando voltam a ter contato."
+            },
+            {
+                theme: "Evolução Convergente",
+                question: "O bico alongado do beija-flor e a tromba do elefante são estruturas que permitem acessar alimentos inalcançáveis para outros animais. Apesar de cumprirem funções semelhantes, essas estruturas têm origens embrionárias distintas. Elas são exemplos de:",
+                options: [
+                    "Estruturas homólogas, derivadas de um ancestral comum.",
+                    "Órgãos vestigiais, que perderam sua função original.",
+                    "Adaptações comportamentais, independentes da genética.",
+                    "Estruturas análogas, resultantes de evolução convergente."
+                ],
+                correctIndex: 3,
+                explanation: "Estruturas análogas são aquelas que desempenham funções semelhantes, mas têm origens embrionárias diferentes, resultando da evolução convergente em resposta a pressões seletivas similares."
+            },
+            {
+                theme: "Cladograma e Grupos Monofiléticos",
+                question: "Em um cladograma, o nó que une aves e crocodilianos indica que ambos compartilham um ancestral comum mais recente entre si do que com outros répteis. Essa interpretação se baseia no conceito de:",
+                options: [
+                    "Grupo polifilético, que reúne espécies de múltiplas linhagens.",
+                    "Grupo monofilético, que inclui um ancestral e todos seus descendentes.",
+                    "Evolução paralela, onde características surgem independentemente.",
+                    "Radiação adaptativa, que gera diversidade a partir de um ancestral."
+                ],
+                correctIndex: 1,
+                explanation: "Grupos monofiléticos incluem um ancestral comum e todos os seus descendentes, representando linhagens evolutivas naturais identificadas em cladogramas."
+            },
+            {
+                theme: "Evidências da Evolução",
+                question: "Fósseis de Archaeopteryx apresentam características de répteis (dentes e cauda óssea) e de aves (penas e asas). Essa descoberta é uma evidência evolutiva baseada em:",
+                options: [
+                    "Órgãos análogos, que evoluíram para funções similares.",
+                    "Embriologia comparada, que revela estágios comuns no desenvolvimento.",
+                    "Fósseis de transição, que mostram mudanças graduais entre grupos.",
+                    "Analogias genéticas, que indicam parentesco próximo."
+                ],
+                correctIndex: 2,
+                explanation: "Fósseis de transição, como o Archaeopteryx, apresentam características intermediárias entre grupos distintos, fornecendo evidências importantes sobre as transições evolutivas."
+            },
+            {
+                theme: "Diversidade Genética",
+                question: "A alta diversidade genética em populações de onças-pintadas na Amazônia permite que elas resistam a doenças e mudanças ambientais. Já em fragmentos florestais isolados, a baixa variabilidade genética aumenta o risco de extinção. Isso ilustra a importância:",
+                options: [
+                    "Do isolamento geográfico para o surgimento de novas espécies.",
+                    "Da especiação simpátrica em ambientes fragmentados.",
+                    "Do fluxo gênico para reduzir a biodiversidade.",
+                    "Da diversidade genética para a adaptação e sobrevivência das espécies."
+                ],
+                correctIndex: 3,
+                explanation: "A diversidade genética é fundamental para a capacidade das populações de se adaptarem a mudanças ambientais e resistirem a doenças, reduzindo o risco de extinção."
+            },
+            {
+                theme: "Espécies Invasoras",
+                question: "A introdução do mexilhão-dourado em rios brasileiros trouxe graves consequências: competição com espécies nativas, entupimento de tubulações e alteração da cadeia alimentar. Esse caso evidencia um problema ambiental conhecido como:",
+                options: [
+                    "Eutrofização de corpos d'água, causada por excesso de nutrientes.",
+                    "Introdução de espécies exóticas invasoras, que desequilibram ecossistemas.",
+                    "Bioacumulação de poluentes na cadeia alimentar.",
+                    "Fragmentação de habitats por barreiras artificiais."
+                ],
+                correctIndex: 1,
+                explanation: "Espécies exóticas invasoras, como o mexilhão-dourado, podem causar grandes desequilíbrios nos ecossistemas, competindo com espécies nativas e alterando as relações ecológicas."
+            },
+            {
+                theme: "Unidades de Conservação",
+                question: "O Parque Nacional do Itatiaia, uma unidade de proteção integral, permite apenas atividades de pesquisa, educação e turismo ecológico, sem exploração de recursos. Já a APA Capivari-Monos, de uso sustentável, permite agricultura familiar e manejo florestal. A diferença entre essas unidades reflete:",
+                options: [
+                    "Estratégias de conservação que priorizam apenas a biodiversidade animal.",
+                    "Modelos de gestão que excluem comunidades tradicionais.",
+                    "Distinção entre preservação integral e uso sustentável dos recursos naturais.",
+                    "Enfoque exclusivo na recuperação de áreas degradadas."
+                ],
+                correctIndex: 2,
+                explanation: "As unidades de conservação podem ter objetivos diferentes: algumas focam na preservação integral (sem uso direto dos recursos), enquanto outras permitem o uso sustentável, compatibilizando conservação e atividades humanas."
+            },
+            {
+                theme: "Gestão Ambiental Participativa",
+                question: "Durante a elaboração de um plano de manejo para uma nova unidade de conservação, conflitos surgiram entre madeireiros, pesquisadores, ambientalistas e comunidades quilombolas. A mediação desses interesses divergentes é fundamental para:",
+                options: [
+                    "Implementação de medidas restritivas sem consulta pública.",
+                    "Priorização exclusiva de interesses econômicos.",
+                    "Criação de unidades de proteção integral em áreas urbanas.",
+                    "Gestão democrática, que busca equilibrar preservação e necessidades sociais."
+                ],
+                correctIndex: 3,
+                explanation: "A gestão democrática de unidades de conservação envolve a participação de diversos atores sociais, buscando equilibrar a conservação ambiental com as necessidades e direitos das comunidades locais."
+            },
+            {
+                theme: "Recuperação de Rios",
+                question: "O Rio Tietê, que nasce em Salesópolis e percorre 1.100 km até o Rio Paraná, sofre com poluição, retificação e assoreamento, especialmente na região metropolitana de São Paulo. Uma medida eficaz para sua revitalização é:",
+                options: [
+                    "Aumento da canalização para controle de enchentes.",
+                    "Recuperação de matas ciliares e tratamento de esgotos.",
+                    "Desvio do curso para áreas menos poluídas.",
+                    "Redução do volume de água através de barragens."
+                ],
+                correctIndex: 1,
+                explanation: "A recuperação de matas ciliares e o tratamento de esgotos são medidas fundamentais para a revitalização de rios, pois ajudam a controlar a erosão, filtrar poluentes e melhorar a qualidade da água."
+            }
+        ];
+
+        // Variáveis globais
+        let selectedQuestions = [];
+        let studentAnswers = [];
+        let timers = [];
+        let startTimes = [];
+        
+        // Inicialização
+        window.onload = function() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            updateTimeCard();
+            selectRandomQuestions();
+            renderQuestions();
+        };
+        
+        // Atualiza data e hora atuais
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('pt-BR', options);
+        }
+        
+        // Atualiza o card do período do dia
+        function updateTimeCard() {
+            const hour = new Date().getHours();
+            const timeCard = document.getElementById('timeCard');
+            const timeIcon = document.getElementById('timeIcon');
+            const periodText = document.getElementById('periodText');
+            const periodDescription = document.getElementById('periodDescription');
+            
+            if (hour >= 5 && hour < 12) {
+                // Manhã
+                timeIcon.textContent = '☀️';
+                periodText.textContent = 'Bom dia!';
+                periodDescription.textContent = 'Você está realizando esta atividade pela manhã.';
+                timeCard.style.backgroundColor = 'rgba(255, 193, 7, 0.2)';
+            } else if (hour >= 12 && hour < 18) {
+                // Tarde
+                timeIcon.textContent = '⛅';
+                periodText.textContent = 'Boa tarde!';
+                periodDescription.textContent = 'Você está realizando esta atividade pela tarde.';
+                timeCard.style.backgroundColor = 'rgba(33, 150, 243, 0.2)';
+            } else {
+                // Noite
+                timeIcon.textContent = '🌙';
+                periodText.textContent = 'Boa noite!';
+                periodDescription.textContent = 'Você está realizando esta atividade pela noite.';
+                timeCard.style.backgroundColor = 'rgba(63, 81, 181, 0.2)';
+            }
+        }
+        
+        // Atualiza informações do aluno
+        function updateStudentInfo() {
+            const select = document.getElementById('studentName');
+            const selectedValue = select.value;
+            const studentNumber = document.getElementById('studentNumber');
+            const studentClass = document.getElementById('studentClass');
+            
+            if (selectedValue) {
+                studentNumber.value = selectedValue;
+                
+                // Verifica se o aluno é do 9º A, B ou C
+                const optionText = select.options[select.selectedIndex].parentElement.label;
+                if (optionText.includes('9ºANO A')) {
+                    studentClass.value = '9ºANO A';
+                } else if (optionText.includes('9ºANO B')) {
+                    studentClass.value = '9ºANO B';
+                } else if (optionText.includes('9ºANO C')) {
+                    studentClass.value = '9ºANO C';
+                }
+                
+                // Centraliza o texto nos campos
+                studentNumber.style.textAlign = 'center';
+                studentClass.style.textAlign = 'center';
+            } else {
+                studentNumber.value = '';
+                studentClass.value = '';
+            }
+        }
+        
+        // Seleciona questões aleatórias
+        function selectRandomQuestions() {
+            // Para simplificar, estamos usando todas as 10 questões
+            selectedQuestions = [...questionsBank];
+        }
+        
+        // Renderiza as questões na página
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            selectedQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-container';
+                
+                questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Questão ${index + 1} - ${question.theme}</div>
+                        <div class="timer">
+                            <span class="timer-icon">⏱️</span>
+                            <span id="timer-${index}">00:00</span>
+                        </div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" onclick="selectOption(${index}, ${optIndex})">
+                                <input type="radio" name="question-${index}" class="option-checkbox" id="q${index}-opt${optIndex}">
+                                <label for="q${index}-opt${optIndex}" class="option-label">${String.fromCharCode(65 + optIndex)}) ${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(questionElement);
+                startTimes[index] = null;
+                timers[index] = null;
+                studentAnswers[index] = null;
+            });
+        }
+        
+        // Seleciona uma opção de resposta
+        function selectOption(questionIndex, optionIndex) {
+            // Iniciar timer se for a primeira interação
+            if (startTimes[questionIndex] === null) {
+                startTimes[questionIndex] = new Date();
+                startTimer(questionIndex);
+            }
+            
+            // Desselecionar opções anteriores
+            const options = document.querySelectorAll(`#questions-container .question-container:nth-child(${questionIndex + 1}) .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Selecionar nova opção
+            options[optionIndex].classList.add('selected');
+            
+            // Marcar o checkbox correspondente
+            document.getElementById(`q${questionIndex}-opt${optionIndex}`).checked = true;
+            
+            // Registrar resposta
+            studentAnswers[questionIndex] = optionIndex;
+        }
+        
+        // Inicia o timer para uma questão
+        function startTimer(questionIndex) {
+            clearInterval(timers[questionIndex]);
+            
+            timers[questionIndex] = setInterval(() => {
+                const now = new Date();
+                const elapsed = Math.floor((now - startTimes[questionIndex]) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                
+                document.getElementById(`timer-${questionIndex}`).textContent = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+        
+        // Submete as respostas
+        function submitAnswers() {
+            // Verificar se todas as questões foram respondidas
+            const unanswered = studentAnswers.filter(answer => answer === null).length;
+            
+            if (unanswered > 0) {
+                if (!confirm(`Você ainda não respondeu ${unanswered} questão(ões). Deseja enviar mesmo assim?`)) {
+                    return;
+                }
+            }
+            
+            // Calcular pontuação
+            let score = 0;
+            let feedbackHTML = "<h3>Detalhamento por questão:</h3><ul>";
+            
+            selectedQuestions.forEach((question, index) => {
+                const isCorrect = studentAnswers[index] === question.correctIndex;
+                
+                if (isCorrect) {
+                    score++;
+                }
+                
+                feedbackHTML += `
+                    <li>
+                        <strong>Questão ${index + 1} - ${question.theme}:</strong> 
+                        ${isCorrect ? '✅ Correta' : '❌ Incorreta'}
+                        <div style="margin-left: 20px; margin-top: 5px; font-size: 0.9em;">
+                            <strong>Explicação:</strong> ${question.explanation}
+                        </div>
+                    </li>
+                `;
+            });
+            
+            feedbackHTML += "</ul>";
+            
+            // Parar todos os timers
+            timers.forEach(timer => clearInterval(timer));
+            
+            // Exibir resultados
+            document.getElementById('score').textContent = `${score}/10`;
+            document.getElementById('detailedFeedback').innerHTML = feedbackHTML;
+            
+            if (score >= 7) {
+                document.getElementById('feedbackMessage').textContent = 'Parabéns! Excelente desempenho!';
+            } else if (score >= 5) {
+                document.getElementById('feedbackMessage').textContent = 'Bom trabalho! Continue estudando!';
+            } else {
+                document.getElementById('feedbackMessage').textContent = 'Estude um pouco mais e tente novamente!';
+            }
+            
+            document.getElementById('results').style.display = 'block';
+            
+            // Rolagem suave para os resultados
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            
+            // Registrar a nota na planilha
+            registerScoreInSpreadsheet(score);
+        }
+        
+        // Registra a nota na planilha do Google Sheets
+        function registerScoreInSpreadsheet(score) {
+            const studentNameSelect = document.getElementById('studentName');
+            const studentName = studentNameSelect.options[studentNameSelect.selectedIndex].text;
+            const studentNumber = document.getElementById('studentNumber').value;
+            const studentClass = document.getElementById('studentClass').value;
+            
+            if (!studentName || studentName === "Selecione seu nome") {
+                alert("Por favor, selecione seu nome antes de enviar.");
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            
+            // Fazer uma requisição para o Google Apps Script
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwHJwhZWAY68xwWvqo5Kx6Y37IQH3Qq7EicgUuEpXrf7y4pV_ftkXOcy6jy7iJfqWQ/exec';
+            
+            const formData = new FormData();
+            formData.append('studentName', studentName);
+            formData.append('studentNumber', studentNumber);
+            formData.append('studentClass', studentClass);
+            formData.append('score', score);
+            formData.append('spreadsheetId', '1B-AFjBPzHwg-qCxrND7-McKfzKTHN_qe_TRG6Xi2pyc');
+            
+            fetch(scriptURL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                if (data.success) {
+                    alert('Nota registrada com sucesso na planilha!');
+                } else {
+                    alert('Erro ao registrar nota: ' + data.message);
+                }
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                alert('Erro ao conectar com o servidor: ' + error.message);
+            });
+        }
+    </script>
+</body>
+</html>
