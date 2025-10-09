@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atividade Ciências (3º Bimestre) - E.E. Wanda Mascagni de Sá</title>
     <style>
+        /* Todos os estilos CSS permanecem exatamente iguais */
         :root {
-            --primary-color: #1a5c1a;   /* Verde escuro */
-            --secondary-color: #2e7d2e; /* Verde médio */
-            --accent-color: #ff8c00;    /* Laranja */
-            --light-color: #e8f5e8;     /* Verde muito claro */
-            --dark-color: #0d2e0d;      /* Verde muito escuro */
+            --primary-color: #1a5c1a;
+            --secondary-color: #2e7d2e;
+            --accent-color: #ff8c00;
+            --light-color: #e8f5e8;
+            --dark-color: #0d2e0d;
             --correct-color: #4caf50;
             --incorrect-color: #f44336;
             --option-gradient: linear-gradient(135deg, #1a5c1a, #4caf50);
@@ -135,7 +136,6 @@
             margin-bottom: 10px;
         }
         
-        /* Estilo das questões com fundo cinza claro e efeito 3D */
         .question-container {
             background-color: var(--question-bg);
             border-radius: 10px;
@@ -146,7 +146,6 @@
             border-bottom: 4px solid #d4d4d4;
         }
         
-        /* Efeito 3D na borda inferior */
         .question-container::after {
             content: '';
             position: absolute;
@@ -228,7 +227,6 @@
             transform: translateY(-2px);
         }
         
-        /* Estilização dos checkboxes circulares */
         .option-checkbox {
             appearance: none;
             -webkit-appearance: none;
@@ -981,7 +979,7 @@
             document.getElementById('loading').style.display = 'block';
             
             // Fazer uma requisição para o Google Apps Script
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbwHJwhZWAY68xwWvqo5Kx6Y37IQH3Qq7EicgUuEpXrf7y4pV_ftkXOcy6jy7iJfqWQ/exec';
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxXs6MzWmoFDJqBNHyaWr0LKg9nvNC9X2cRevIhktoH3TtlC1aNT2Cor6UmJDJ3wl4/exec';
             
             const formData = new FormData();
             formData.append('studentName', studentName);
@@ -1007,6 +1005,71 @@
                 document.getElementById('loading').style.display = 'none';
                 alert('Erro ao conectar com o servidor: ' + error.message);
             });
+        }
+
+        // NOVAS FUNÇÕES ADICIONADAS
+        function normalize(text) {
+            return text
+                .toString()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "") // remove acentos
+                .replace(/º|°/g, "o")            // substitui símbolo º por "o"
+                .replace(/\s+/g, "")
+                .toLowerCase();
+        }
+
+        async function doPost(e) {
+            try {
+                const spreadsheetId = '1B-AFjBPzHwg-qCxrND7-McKfzKTHN_qe_TRG6Xi2pyc';
+                const studentName = e.parameters.studentName[0];
+                const studentNumber = e.parameters.studentNumber[0];
+                const studentClass = e.parameters.studentClass[0];
+                const score = e.parameters.score[0];
+
+                const ss = SpreadsheetApp.openById(spreadsheetId);
+                let sheet;
+
+                const cls = normalize(studentClass);
+
+                if (cls.includes('9anoa')) {
+                    sheet = ss.getSheetByName('9ºANO A');
+                } else if (cls.includes('9anob')) {
+                    sheet = ss.getSheetByName('9ºANO B');
+                } else if (cls.includes('9anoc')) {
+                    sheet = ss.getSheetByName('9ºANO C');
+                } else {
+                    return ContentService.createTextOutput(
+                        JSON.stringify({ success: false, message: 'Série não reconhecida: ' + studentClass })
+                    ).setMimeType(ContentService.MimeType.JSON);
+                }
+
+                const data = sheet.getRange('B4:B' + sheet.getLastRow()).getValues();
+                let row = 4, found = false;
+
+                for (let i = 0; i < data.length; i++) {
+                    if (normalize(data[i][0]) === normalize(studentName)) {
+                        row = i + 4;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (found) {
+                    sheet.getRange('AG' + row).setValue(score);
+                    return ContentService.createTextOutput(
+                        JSON.stringify({ success: true, message: 'Nota registrada com sucesso!' })
+                    ).setMimeType(ContentService.MimeType.JSON);
+                } else {
+                    return ContentService.createTextOutput(
+                        JSON.stringify({ success: false, message: 'Aluno não encontrado na planilha: ' + studentName })
+                    ).setMimeType(ContentService.MimeType.JSON);
+                }
+
+            } catch (error) {
+                return ContentService.createTextOutput(
+                    JSON.stringify({ success: false, message: error.message })
+                ).setMimeType(ContentService.MimeType.JSON);
+            }
         }
     </script>
 </body>
